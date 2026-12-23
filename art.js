@@ -289,3 +289,11 @@ document.addEventListener('visibilitychange',()=>{
  }else if(live)motionInput.reset()
 })
 window.addEventListener('pagehide',clearInputs)
+
+// Handle a tap immediately even when a preceding swipe suppresses the synthetic click.
+nav.addEventListener('touchend',e=>{
+ const point=e.changedTouches[0],button=e.target.closest('button')
+ if(!e.cancelable||e.touches.length||!button||!point)return
+ e.preventDefault()
+ if(document.elementFromPoint(point.clientX,point.clientY)===button)button.click()
+},{passive:false})
