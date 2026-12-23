@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#180d08">
+<title>一壶辽河 · 一河入釉</title>
+<meta name="description" content="沿辽河寻回琥珀黄、铜釉绿与月白釉，为辽三彩摩羯壶上釉，送壶舟顺流而下。">
+<link rel="icon" type="image/webp" href="assets/model.webp">
+<link rel="preload" as="image" href="assets/model.webp">
+<link rel="preload" as="image" href="assets/title.webp">
+<link rel="stylesheet" href="camera.css">
+<link rel="stylesheet" href="page.css">
+</head><body>
+<header>一壶辽河 <span>·</span> 一河入釉</header>
+<main>
+<canvas width="1280" height="720" id="stage" aria-label="辽三彩摩羯壶互动绘卷，轻点进入，按提示滑动画面"></canvas>
+<div id="loading" role="status">正在展开辽河画卷…</div>
+<div class="preview" id="deskPreview" hidden><video muted playsinline></video><i hidden></i></div>
+<div id="camStatus" role="status"></div>
+</main>
+<div id="hint" aria-live="polite"></div>
+<nav aria-label="交互方式和播放控制" inert>
+<div class="modes">
+<button id="manual" aria-pressed="true">触控</button><button id="tiltBtn" aria-pressed="false">陀螺仪</button><button id="cam" aria-pressed="false">摄像头手势</button>
+</div>
+<div class="tools">
+<button id="demo">演示</button><button id="muteBtn">声音关</button><button id="again">重来</button><button id="full">全屏</button>
+</div>
+</nav>
+<footer>横屏观赏，画卷更舒展</footer>
+<script src="base.js"></script><script src="living.js"></script><script src="cels.js"></script><script src="poses.js"></script>
+<script src="hands.js"></script><script src="tilt.js"></script><script src="glaze.js"></script><script src="journey.js"></script><script src="art.js"></script>
+</body></html>
