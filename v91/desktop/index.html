@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="desktop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1e0f09">
+<meta name="referrer" content="no-referrer">
+<title>一壶辽河 · 电脑横版</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+html,body{margin:0;overflow:hidden;background:#130b07;color:#ffe9bd;font-family:"Songti SC",STSong,STKaiti,KaiTi,serif;height:100%;overscroll-behavior:none}
+body{display:grid;place-items:center;height:100dvh}
+main{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size}
+.desktop main{width:min(100vw,177.7777vh);width:min(100vw,177.7777dvh);aspect-ratio:16/9}
+.phone main{height:100vh;height:100dvh;width:min(100vw,65vh);width:min(100vw,65dvh)}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:pointer;outline:0}
+[data-scene=story] canvas,[data-scene=return] canvas{cursor:default}
+button{font:inherit;display:flex;flex-shrink:0;align-items:center;justify-content:center;gap:.45em;cursor:pointer;white-space:nowrap;padding:0;border:0;color:inherit;background:none;touch-action:manipulation}
+button:focus-visible{outline:1px solid #ffeaab;outline-offset:3px}
+button:active{opacity:.75}
+button svg{width:1.3em;height:1.3em;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#utilities,#inputBar{display:flex;align-items:center;position:absolute;color:#ebd5ae;background:#1f1009ae;border:1px solid #cc99564d;border-radius:100px}
+#utilities{right:2.2%;top:3.5%;font-size:1.31cqw;padding:0 .35em}
+#utilities button{height:2.38em;padding:0 .72em}
+#utilities button+button{position:relative}
+#utilities button:hover{color:#fff7dd}
+[data-scene=intro] #home,.desktop #sense,.phone #full,#sound[aria-pressed=true] .slash,#sound:not([aria-pressed=true]) .waves{display:none}
+#inputBar{right:2.4%;bottom:3%;font-size:1.32cqw;gap:.1em;padding:.18em}
+#inputBar button{height:2.35em;padding:0 1em;border-radius:5em}
+#inputBar button[aria-pressed=true]{color:#2c190c;background:linear-gradient(120deg,#f5d9a4,#dbb370);box-shadow:inset 0 0 0 1px #fff2b269}
+[data-scene=story] #inputBar,[data-scene=return] #inputBar,[data-scene=return] #utilities,[data-scene=return] #calibrate,[data-scene=story] #calibrate{display:none}
+#statusNote{position:absolute;top:4.4%;left:50%;transform:translateX(-50%);font-size:1.32cqw;line-height:1.48;text-align:center;color:#fff2ce;background:#24160df2;padding:.55em 1.1em;border:1px solid #ebbf7466;border-radius:1.5em;max-width:55%;width:max-content;pointer-events:none}
+#preview{position:absolute;left:2.1%;top:3%;width:11%;border-radius:.75cqw;overflow:hidden;outline:1px solid #e5be80aa;pointer-events:none;background:#24150d}
+#preview video{display:block;width:100%;max-height:8.6cqw;object-fit:contain;transform:scaleX(-1)}
+#preview i{position:absolute;border:2px solid ivory;background:#f7bb43;box-shadow:0 0 9px #ffdf88;border-radius:100%;width:1.06cqw;aspect-ratio:1;transform:translate(-50%,-50%)}
+#calibrate{position:absolute;left:4%;background:#28160caa;font-size:3.5cqw;top:max(4%,env(safe-area-inset-top));height:10cqw;padding:0 1em;border-radius:3em;border:1px solid #c7904a88}
+.phone #utilities{right:4%;font-size:4.2cqw;top:max(3%,env(safe-area-inset-top));padding:0}
+.phone #utilities button{min-width:11cqw;min-height:11cqw;padding:0 .6em}
+.phone #utilities span{display:none}
+.phone #inputBar{left:50%;transform:translateX(-50%);right:auto;bottom:max(2.7%,env(safe-area-inset-bottom));font-size:3.85cqw;gap:0;padding:.25em}
+.phone #inputBar button{height:max(2.9em,40px);padding:0 .92em}
+.phone #preview{width:20%;left:4%;top:max(3%,env(safe-area-inset-top));border-radius:1.8cqw}
+.phone #preview video{max-height:20cqw}
+.phone #preview i{width:2.4cqw}
+.phone #statusNote{top:14%;font-size:3.8cqw;max-width:85%}
+.phone [data-scene=intro] #statusNote{top:auto;bottom:13.2%}
+#load{display:grid;position:absolute;inset:0;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#432515,#1b0f08);gap:1.3em;font-size:1.55cqw;letter-spacing:.18em}
+#load strong{font:2em KaiTi,STKaiti,serif;letter-spacing:.28em}
+#load i{height:1px;background:linear-gradient(90deg,transparent,#d3923d,#f8e7b7,#d3923d,transparent);animation:shine 1.3s alternate infinite}
+@keyframes shine{from{opacity:.3;transform:scaleX(.35)}to{opacity:1;transform:scaleX(1)}}
+.phone #load{font-size:4cqw}
+.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip:rect(0,0,0,0);pointer-events:none}</style></head>
+<body><main id="frame" data-scene="intro">
+<canvas id="stage" tabindex="0" role="button" aria-label="一壶辽河，点按开始"></canvas>
+<div id="load" role="status"><strong>一壶辽河</strong><i></i><span id="loadNote">正在展开画卷</span></div>
+<div id="preview" hidden><video muted playsinline></video><i hidden></i></div>
+<div id="statusNote" role="status" hidden></div>
+<div id="utilities" hidden>
+<button id="home" aria-label="回到首页" title="回到首页"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M6 9v11h12V9m-8 11v-6h4v6"/></svg><span>首页</span></button>
+<button id="sound" aria-label="开启配乐" title="开启配乐"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="slash" d="m16 10 5 5m0-5-5 5"/></svg><span>配乐</span></button>
+<button id="full" aria-label="进入全屏" title="进入全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>全屏</span></button>
+</div>
+<nav id="inputBar" aria-label="选择操作方式" hidden>
+<button id="finger" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M7 10a5 5 0 1 1 9 0M10 14V8a1.6 1.6 0 0 1 3.2 0v4l3.8.6q3 .7 2 4L18 21H9l-4.2-5.5q-.8-2.5 2-2l3.2 2Z"/></svg><span>点击</span></button>
+<button id="sense" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2" transform="rotate(-19 12 12)"/><path d="M3 15Q0 9 4 5m-3 1 3-1 .4 3M21 8q3 6-1 10m3-1-3 1-.5-3"/></svg>陀螺仪</button>
+<button id="cam" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h4l1-3h8l1 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>摄像头手势</button>
+</nav>
+<button id="calibrate" hidden>重新校准</button>
+<div id="announce" class="sr" aria-live="polite"></div>
+</main>
+<script src="../frames.js"></script><script src="../scroll.js"></script></body></html>
